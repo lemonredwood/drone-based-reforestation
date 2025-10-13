@@ -1,0 +1,33 @@
+# Drone-Based Reforestation Project
+
+This project focuses on using drone imagery and computer vision techniques to plan and simulate reforestation efforts. It includes scripts for processing drone imagery, detecting trees, planning optimal flight paths for planting, and simulating the reforestation process.
+
+## Key Features
+
+- **Image Processing:** Utilizes libraries like `rasterio` and `opencv_python` to process orthomosaics, DSMs (Digital Surface Models), and DTMs (Digital Terrain Models).
+- **Tree Detection:** Employs `deepforest` for identifying tree locations within the orthomosaic.
+- **Path Planning:** Generates efficient planting paths based on identified viable areas, avoiding existing trees, roads, and steep slopes.
+- **Simulation:** Simulates drone flight and reforestation, providing visualizations of the planting process.
+
+## Folder Structure
+
+- `data/`: Contains drone imagery, elevation models, and output from OpenDroneMap (ODM) processing.
+- `datasets/`: Includes sample drone datasets.
+- `lightning_logs/`: Stores training logs from any deep learning experiments.
+- `outputs/`: Contains generated canopy height models, planting paths, and simulation results.
+- `scripts/`: Python scripts for generating CHMs, planning paths, simulating drone flights, and detecting trees.
+
+## Scripts
+
+- [generate_chm.py](https://github.com/lemonredwood/drone-based-reforestation/blob/main/scripts/generate_chm.py): Generates a Canopy Height Model (CHM) from DSM and DTM data.
+- [path_planning.py](https://github.com/lemonredwood/drone-based-reforestation/blob/main/scripts/path_planning.py): Implements path planning algorithms for reforestation, considering factors like tree locations, roads, and slope.
+- [simulate.py](https://github.com/lemonredwood/drone-based-reforestation/blob/main/scripts/simulate.py): Simulates drone flight along a planned path, creating an animation of the reforestation process.
+- [tree_detection.py](https://github.com/lemonredwood/drone-based-reforestation/blob/main/scripts/tree_detection.py): Uses a DeepForest model to detect tree locations in orthomosaic imagery.
+- [view_orthomosaic.py](https://github.com/lemonredwood/drone-based-reforestation/blob/main/scripts/view_orthomosaic.py): Visualizes the orthomosaic.
+
+## Usage
+
+1.  Install dependencies:
+
+```bash
+pip install -r requirements.txt
