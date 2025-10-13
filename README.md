@@ -36,6 +36,7 @@ This project focuses on using drone imagery and computer vision techniques to pl
 
 3.  **Run Analysis Scripts:** Run the scripts in the following order to execute the full workflow:
     ```bash
+    python scripts/generate_chm.py
     python scripts/view_orthomosaic.py
     python scripts/tree_detection.py
     python scripts/path_planning.py
