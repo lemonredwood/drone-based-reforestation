@@ -33,8 +33,7 @@ This project focuses on using drone imagery and computer vision techniques to pl
 
 3.  Run the scripts in the scripts/ directory in the following order:
 
-    python scripts/generate_chm.py
-    python scripts/view_orthomosaic.py
+    python scripts/view_orthomosaic.py'\n'
     python scripts/tree_detection.py
     python scripts/path_planning.py
     python scripts/simulate.py
