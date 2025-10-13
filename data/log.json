@@ -1,0 +1,1424 @@
+{
+    "odmVersion": "3.5.5",
+    "memory": {
+        "total": 3810,
+        "available": 1814
+    },
+    "cpus": 8,
+    "images": 18,
+    "options": {
+        "3d_tiles": false,
+        "align": null,
+        "auto_boundary": false,
+        "auto_boundary_distance": 0,
+        "bg_removal": false,
+        "boundary": {},
+        "build_overviews": false,
+        "camera_lens": "auto",
+        "cameras": {},
+        "cog": false,
+        "copy_to": null,
+        "crop": 3,
+        "dem_decimation": 1,
+        "dem_euclidean_map": false,
+        "dem_gapfill_steps": 3,
+        "dem_resolution": 5,
+        "dsm": true,
+        "dtm": true,
+        "end_with": "odm_postprocess",
+        "fast_orthophoto": false,
+        "feature_quality": "high",
+        "feature_type": "dspsift",
+        "force_gps": false,
+        "gcp": null,
+        "geo": null,
+        "gltf": false,
+        "gps_accuracy": 3,
+        "ignore_gsd": false,
+        "matcher_neighbors": 0,
+        "matcher_order": 0,
+        "matcher_type": "flann",
+        "max_concurrency": 8,
+        "merge": "all",
+        "mesh_octree_depth": 11,
+        "mesh_size": 200000,
+        "min_num_features": 10000,
+        "name": "161631a7-63ca-4839-a36a-5538a5f60b35",
+        "no_gpu": false,
+        "optimize_disk_space": false,
+        "orthophoto_compression": "DEFLATE",
+        "orthophoto_cutline": false,
+        "orthophoto_kmz": false,
+        "orthophoto_no_tiled": false,
+        "orthophoto_png": false,
+        "orthophoto_resolution": 5,
+        "pc_classify": true,
+        "pc_copc": false,
+        "pc_csv": false,
+        "pc_ept": false,
+        "pc_filter": 5,
+        "pc_las": false,
+        "pc_quality": "medium",
+        "pc_rectify": false,
+        "pc_sample": 0,
+        "pc_skip_geometric": false,
+        "primary_band": "auto",
+        "project_path": "/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35",
+        "radiometric_calibration": "none",
+        "rerun": null,
+        "rerun_all": false,
+        "rerun_from": null,
+        "rolling_shutter": false,
+        "rolling_shutter_readout": 0,
+        "sfm_algorithm": "incremental",
+        "sfm_no_partial": false,
+        "skip_3dmodel": false,
+        "skip_band_alignment": false,
+        "skip_orthophoto": false,
+        "skip_report": false,
+        "sky_removal": false,
+        "sm_cluster": null,
+        "sm_no_align": false,
+        "smrf_scalar": 1.25,
+        "smrf_slope": 0.15,
+        "smrf_threshold": 0.5,
+        "smrf_window": 18.0,
+        "split": 999999,
+        "split_image_groups": null,
+        "split_overlap": 150,
+        "texturing_keep_unseen_faces": false,
+        "texturing_single_material": false,
+        "texturing_skip_global_seam_leveling": false,
+        "tiles": false,
+        "use_3dmesh": false,
+        "use_exif": false,
+        "use_fixed_camera_params": false,
+        "use_hybrid_bundle_adjustment": false,
+        "video_limit": 500,
+        "video_resolution": 4000
+    },
+    "startTime": "2025-04-13T07:34:55.669060",
+    "stages": [
+        {
+            "name": "dataset",
+            "startTime": "2025-04-13T07:34:59.281505",
+            "messages": [
+                {
+                    "message": "Running dataset stage",
+                    "type": "info"
+                },
+                {
+                    "message": "Loading dataset from: /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/images",
+                    "type": "info"
+                },
+                {
+                    "message": "Loading 18 images",
+                    "type": "info"
+                },
+                {
+                    "message": "Wrote images database: /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/images.json",
+                    "type": "info"
+                },
+                {
+                    "message": "Found 18 usable images",
+                    "type": "info"
+                },
+                {
+                    "message": "Finished dataset stage",
+                    "type": "info"
+                }
+            ]
+        },
+        {
+            "name": "split",
+            "startTime": "2025-04-13T07:34:59.378718",
+            "messages": [
+                {
+                    "message": "Running split stage",
+                    "type": "info"
+                },
+                {
+                    "message": "Normal dataset, will process all at once.",
+                    "type": "info"
+                },
+                {
+                    "message": "Finished split stage",
+                    "type": "info"
+                }
+            ]
+        },
+        {
+            "name": "merge",
+            "startTime": "2025-04-13T07:34:59.378877",
+            "messages": [
+                {
+                    "message": "Running merge stage",
+                    "type": "info"
+                },
+                {
+                    "message": "Normal dataset, nothing to merge.",
+                    "type": "info"
+                },
+                {
+                    "message": "Finished merge stage",
+                    "type": "info"
+                }
+            ]
+        },
+        {
+            "name": "opensfm",
+            "startTime": "2025-04-13T07:34:59.378922",
+            "messages": [
+                {
+                    "message": "Running opensfm stage",
+                    "type": "info"
+                },
+                {
+                    "message": "Maximum photo dimensions: 4000px",
+                    "type": "info"
+                },
+                {
+                    "message": "Photo dimensions for feature extraction: 2000px",
+                    "type": "info"
+                },
+                {
+                    "message": "Altitude data detected, enabling it for GPS alignment",
+                    "type": "info"
+                },
+                {
+                    "message": [
+                        "use_exif_size: no",
+                        "flann_algorithm: KDTREE",
+                        "feature_process_size: 2000",
+                        "feature_min_frames: 10000",
+                        "processes: 8",
+                        "matching_gps_neighbors: 0",
+                        "matching_gps_distance: 0",
+                        "matching_graph_rounds: 50",
+                        "optimize_camera_parameters: yes",
+                        "reconstruction_algorithm: incremental",
+                        "undistorted_image_format: tif",
+                        "bundle_outlier_filtering_type: AUTO",
+                        "sift_peak_threshold: 0.066",
+                        "align_orientation_prior: vertical",
+                        "triangulation_type: ROBUST",
+                        "retriangulation_ratio: 2",
+                        "matcher_type: FLANN",
+                        "feature_type: DSPSIFT",
+                        "use_altitude_tag: yes",
+                        "align_method: auto",
+                        "local_bundle_radius: 0"
+                    ],
+                    "type": "info"
+                },
+                {
+                    "message": "Wrote reference_lla.json",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" detect_features \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" match_features \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" create_tracks \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" reconstruct \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+                    "type": "info"
+                },
+                {
+                    "message": "Export reconstruction stats",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" compute_statistics --diagram_max_points 100000 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" export_geocoords --reconstruction --proj \"+proj=utm +zone=15 +datum=WGS84 +units=m +no_defs +type=crs\" --offset-x 576705.0 --offset-y 5188170.0 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+                    "type": "info"
+                },
+                {
+                    "message": "Updating /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/config.yaml",
+                    "type": "info"
+                },
+                {
+                    "message": "undistorted_image_max_size: 2000",
+                    "type": "info"
+                },
+                {
+                    "message": "Undistorting /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm ...",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" export_visualsfm --points \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+                    "type": "info"
+                },
+                {
+                    "message": "Finished opensfm stage",
+                    "type": "info"
+                }
+            ]
+        },
+        {
+            "name": "openmvs",
+            "startTime": "2025-04-13T07:36:47.392063",
+            "messages": [
+                {
+                    "message": "Running openmvs stage",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" export_openmvs \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+                    "type": "info"
+                },
+                {
+                    "message": "Depthmap resolution set to: 500px",
+                    "type": "info"
+                },
+                {
+                    "message": "Running dense reconstruction. This might take a while.",
+                    "type": "info"
+                },
+                {
+                    "message": "Estimating depthmaps",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/OpenMVS/DensifyPointCloud\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/openmvs/scene.mvs\" --resolution-level 2 --dense-config-file \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/openmvs/Densify.ini\" --max-resolution 2000 --min-resolution 640 --max-threads 8 --number-views-fuse 2 --sub-resolution-levels 2 --archive-type 3 -w \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/openmvs/depthmaps\" -v 0 --cuda-device -2",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/OpenMVS/DensifyPointCloud\" --filter-point-cloud -20 -i \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/openmvs/scene_dense.mvs\" -v 0 --cuda-device -2",
+                    "type": "info"
+                },
+                {
+                    "message": "Finished openmvs stage",
+                    "type": "info"
+                }
+            ]
+        },
+        {
+            "name": "odm_filterpoints",
+            "startTime": "2025-04-13T07:41:34.643357",
+            "messages": [
+                {
+                    "message": "Running odm_filterpoints stage",
+                    "type": "info"
+                },
+                {
+                    "message": "Filtering /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/openmvs/scene_dense_dense_filtered.ply (statistical, meanK 16, standard deviation 5)",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/FPCFilter\" --input \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/openmvs/scene_dense_dense_filtered.ply\" --output \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_filterpoints/point_cloud.ply\" --concurrency 8 --meank 16 --std 5 --stats \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_filterpoints/point_cloud_stats.json\"",
+                    "type": "info"
+                },
+                {
+                    "message": "Finished odm_filterpoints stage",
+                    "type": "info"
+                }
+            ]
+        },
+        {
+            "name": "odm_meshing",
+            "startTime": "2025-04-13T07:41:38.803904",
+            "messages": [
+                {
+                    "message": "Running odm_meshing stage",
+                    "type": "info"
+                },
+                {
+                    "message": "Writing ODM Mesh file in: /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_mesh.ply",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/PoissonRecon\" --in \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_filterpoints/point_cloud.ply\" --out \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_mesh.dirty.ply\" --depth 11 --pointWeight 4.0 --samplesPerNode 1.0 --threads 7 --bType 2 --linearFit ",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/OpenMVS/ReconstructMesh\" -i \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_mesh.dirty.ply\" -o \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_mesh.ply\" --archive-type 3 --remove-spikes 0 --remove-spurious 20 --smooth 0 --target-face-num 400000 -v 0",
+                    "type": "info"
+                },
+                {
+                    "message": "Writing ODM 2.5D Mesh file in: /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.ply",
+                    "type": "info"
+                },
+                {
+                    "message": "ODM 2.5D DSM resolution: 0.05",
+                    "type": "info"
+                },
+                {
+                    "message": "Created temporary directory: /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp",
+                    "type": "info"
+                },
+                {
+                    "message": "Creating DSM for 2.5D mesh",
+                    "type": "info"
+                },
+                {
+                    "message": "running renderdem \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_filterpoints/point_cloud.ply\" --outdir \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp\" --output-type max --radiuses 0.07853981633974483,0.11107207345395916,0.15707963267948968 --resolution 0.05 --max-tiles 0 --decimation 1 --classification -1 --tile-size 4096 --force ",
+                    "type": "info"
+                },
+                {
+                    "message": "Generated 3 tiles",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdalbuildvrt -input_file_list \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles_list.txt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.vrt\" ",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdal_translate -co NUM_THREADS=8 -co BIGTIFF=IF_SAFER -co COMPRESS=DEFLATE --config GDAL_CACHEMAX 26.65% -outsize 10% 0 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.small.tif\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdalbuildvrt -resolution highest -r bilinear \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/merged.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.small_filled.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.vrt\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdal_translate -co NUM_THREADS=8 -co TILED=YES -co BIGTIFF=IF_SAFER -co COMPRESS=DEFLATE --config GDAL_CACHEMAX 26.65% \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/merged.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.tif\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running fastrasterfilter \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.tif\" --output \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/mesh_dsm.tif\" --window-size 512 --radius 4 --co TILED=YES --co BIGTIFF=IF_SAFER --co COMPRESS=DEFLATE ",
+                    "type": "info"
+                },
+                {
+                    "message": "Completed smoothing to create /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/mesh_dsm.tif in 0:00:01.646397",
+                    "type": "info"
+                },
+                {
+                    "message": "Completed mesh_dsm.tif in 0:00:05.379044",
+                    "type": "info"
+                },
+                {
+                    "message": "Creating mesh from DSM: /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/mesh_dsm.tif",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/dem2mesh\" -inputFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/mesh_dsm.tif\" -outputFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.dirty.ply\" -maxTileLength 2000 -maxVertexCount 200000 -maxConcurrency 8 -edgeSwapThreshold 0.15 -verbose ",
+                    "type": "info"
+                },
+                {
+                    "message": "dem2mesh failed, retrying with lower concurrency (4) in case this is a memory issue",
+                    "type": "warning"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/dem2mesh\" -inputFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/mesh_dsm.tif\" -outputFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.dirty.ply\" -maxTileLength 2000 -maxVertexCount 200000 -maxConcurrency 4 -edgeSwapThreshold 0.15 -verbose ",
+                    "type": "info"
+                },
+                {
+                    "message": "dem2mesh failed, retrying with lower concurrency (2) in case this is a memory issue",
+                    "type": "warning"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/dem2mesh\" -inputFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/mesh_dsm.tif\" -outputFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.dirty.ply\" -maxTileLength 2000 -maxVertexCount 200000 -maxConcurrency 2 -edgeSwapThreshold 0.15 -verbose ",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/OpenMVS/ReconstructMesh\" -i \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.dirty.ply\" -o \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.ply\" --archive-type 3 --remove-spikes 0 --remove-spurious 0 --smooth 0 --target-face-num 400000 -v 0",
+                    "type": "info"
+                },
+                {
+                    "message": "Finished odm_meshing stage",
+                    "type": "info"
+                }
+            ]
+        },
+        {
+            "name": "mvs_texturing",
+            "startTime": "2025-04-13T07:44:22.428709",
+            "messages": [
+                {
+                    "message": "Running mvs_texturing stage",
+                    "type": "info"
+                },
+                {
+                    "message": "Writing MVS Textured file in: /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_texturing/odm_textured_model_geo.obj",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/texrecon\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/reconstruction.nvm\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_mesh.ply\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_texturing/odm_textured_model_geo\" -d gmi -o gauss_clamping -t none --no_intermediate_results     --max_texture_size=8192 ",
+                    "type": "info"
+                },
+                {
+                    "message": "Writing MVS Textured file in: /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_texturing_25d/odm_textured_model_geo.obj",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/texrecon\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/reconstruction.nvm\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.ply\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_texturing_25d/odm_textured_model_geo\" -d gmi -o gauss_clamping -t none --no_intermediate_results   --nadir_mode  --max_texture_size=8192 ",
+                    "type": "info"
+                },
+                {
+                    "message": "Finished mvs_texturing stage",
+                    "type": "info"
+                }
+            ]
+        },
+        {
+            "name": "odm_georeferencing",
+            "startTime": "2025-04-13T07:45:30.191521",
+            "messages": [
+                {
+                    "message": "Running odm_georeferencing stage",
+                    "type": "info"
+                },
+                {
+                    "message": "Georeferencing point cloud",
+                    "type": "info"
+                },
+                {
+                    "message": "las scale calculated as the minimum of 1/10 estimated spacing or 0.001, which ever is less.",
+                    "type": "info"
+                },
+                {
+                    "message": "running pdal translate -i \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_filterpoints/point_cloud.ply\" -o \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" ferry transformation --filters.ferry.dimensions=\"views => UserData\" --filters.transformation.matrix=\"1 0 0 576705.0 0 1 0 5188170.0 0 0 1 0 0 0 0 1\" --writers.las.offset_x=576705.0 --writers.las.offset_y=5188170.0 --writers.las.scale_x=0.001 --writers.las.scale_y=0.001 --writers.las.scale_z=0.001 --writers.las.offset_z=0 --writers.las.a_srs=\"+proj=utm +zone=15 +datum=WGS84 +units=m +no_defs +type=crs\"",
+                    "type": "info"
+                },
+                {
+                    "message": "Calculating cropping area and generating bounds shapefile from point cloud",
+                    "type": "info"
+                },
+                {
+                    "message": "running pdal translate -i \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" -o \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.decimated.las\" decimation --filters.decimation.step=40 ",
+                    "type": "info"
+                },
+                {
+                    "message": "running pdal info --boundary --filters.hexbin.edge_size=1 --filters.hexbin.threshold=0 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.decimated.las\" > \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.boundary.json\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running pdal info --summary \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" > \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.summary.json\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running ogr2ogr -overwrite -f GPKG -a_srs \"+proj=utm +zone=15 +datum=WGS84 +units=m +no_defs\" /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.bounds.gpkg /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.bounds.geojson",
+                    "type": "info"
+                },
+                {
+                    "message": "Classifying /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz using Simple Morphological Filter (1/2)",
+                    "type": "info"
+                },
+                {
+                    "message": "running pdal translate -i /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz -o /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz smrf --filters.smrf.scalar=1.25 --filters.smrf.slope=0.15 --filters.smrf.threshold=0.5 --filters.smrf.window=18.0",
+                    "type": "info"
+                },
+                {
+                    "message": "Created /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz in 0:00:02.554861",
+                    "type": "info"
+                },
+                {
+                    "message": "Classifying /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz using OpenPointClass (2/2)",
+                    "type": "info"
+                },
+                {
+                    "message": "Downloading AI model from https://github.com/uav4geo/OpenPointClass/releases/download/v1.1.3/vehicles-vegetation-buildings.zip ...",
+                    "type": "info"
+                },
+                {
+                    "message": "Downloading: 2%",
+                    "type": "info"
+                },
+                {
+                    "message": "Downloading: 100%",
+                    "type": "info"
+                },
+                {
+                    "message": "Extracting /code/storage/models/openpointclass/v1_0_0/vehicles-vegetation-buildings.zip ...",
+                    "type": "info"
+                },
+                {
+                    "message": "running pcclassify \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.classified.laz\" \"/code/storage/models/openpointclass/v1_0_0/model.bin\" -u -s 2,64",
+                    "type": "info"
+                },
+                {
+                    "message": "Finished odm_georeferencing stage",
+                    "type": "info"
+                }
+            ]
+        },
+        {
+            "name": "odm_dem",
+            "startTime": "2025-04-13T07:45:42.975371",
+            "messages": [
+                {
+                    "message": "Running odm_dem stage",
+                    "type": "info"
+                },
+                {
+                    "message": "Create DSM: True",
+                    "type": "info"
+                },
+                {
+                    "message": "Create DTM: True",
+                    "type": "info"
+                },
+                {
+                    "message": "DEM input file /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz found: True",
+                    "type": "info"
+                },
+                {
+                    "message": "running renderdem \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" --outdir \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem\" --output-type max --radiuses 0.05,0.07071067811865477,0.10000000000000002 --resolution 0.05 --max-tiles 0 --decimation 1 --classification -1 --tile-size 4096 --force ",
+                    "type": "info"
+                },
+                {
+                    "message": "Generated 3 tiles",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdalbuildvrt -input_file_list \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles_list.txt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.vrt\" ",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdal_translate -co NUM_THREADS=8 -co BIGTIFF=IF_SAFER -co COMPRESS=DEFLATE --config GDAL_CACHEMAX 30.5% -outsize 10% 0 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.small.tif\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdalbuildvrt -resolution highest -r bilinear \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/merged.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.small_filled.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.vrt\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdal_translate -co NUM_THREADS=8 -co TILED=YES -co BIGTIFF=IF_SAFER -co COMPRESS=DEFLATE --config GDAL_CACHEMAX 30.5% \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/merged.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.tif\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running fastrasterfilter \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.tif\" --output \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.tif\" --window-size 512 --radius 4 --co TILED=YES --co BIGTIFF=IF_SAFER --co COMPRESS=DEFLATE ",
+                    "type": "info"
+                },
+                {
+                    "message": "Completed smoothing to create /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.tif in 0:00:01.262770",
+                    "type": "info"
+                },
+                {
+                    "message": "Completed dsm.tif in 0:00:04.322736",
+                    "type": "info"
+                },
+                {
+                    "message": "Cropping /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.tif",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdalwarp -cutline /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.bounds.gpkg -crop_to_cutline -co TILED=YES -co COMPRESS=DEFLATE -co BLOCKXSIZE=512 -co BLOCKYSIZE=512 -co BIGTIFF=IF_SAFER -co NUM_THREADS=8  /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.original.tif /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.tif --config GDAL_CACHEMAX 32.25%",
+                    "type": "info"
+                },
+                {
+                    "message": "running renderdem \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" --outdir \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem\" --output-type idw --radiuses 0.05,0.07071067811865477,0.10000000000000002 --resolution 0.05 --max-tiles 0 --decimation 1 --classification 2 --tile-size 4096 --force ",
+                    "type": "info"
+                },
+                {
+                    "message": "Generated 3 tiles",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdalbuildvrt -input_file_list \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles_list.txt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.vrt\" ",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdal_translate -co NUM_THREADS=8 -co BIGTIFF=IF_SAFER -co COMPRESS=DEFLATE --config GDAL_CACHEMAX 32.1% -outsize 10% 0 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.small.tif\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdalbuildvrt -resolution highest -r bilinear \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/merged.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.small_filled.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.vrt\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdal_translate -co NUM_THREADS=8 -co TILED=YES -co BIGTIFF=IF_SAFER -co COMPRESS=DEFLATE --config GDAL_CACHEMAX 32.1% \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/merged.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.tif\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running fastrasterfilter \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.tif\" --output \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.tif\" --window-size 512 --radius 4 --co TILED=YES --co BIGTIFF=IF_SAFER --co COMPRESS=DEFLATE ",
+                    "type": "info"
+                },
+                {
+                    "message": "Completed smoothing to create /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.tif in 0:00:01.230688",
+                    "type": "info"
+                },
+                {
+                    "message": "Completed dtm.tif in 0:00:05.058766",
+                    "type": "info"
+                },
+                {
+                    "message": "Cropping /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.tif",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdalwarp -cutline /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.bounds.gpkg -crop_to_cutline -co TILED=YES -co COMPRESS=DEFLATE -co BLOCKXSIZE=512 -co BLOCKYSIZE=512 -co BIGTIFF=IF_SAFER -co NUM_THREADS=8  /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.original.tif /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.tif --config GDAL_CACHEMAX 32.2%",
+                    "type": "info"
+                },
+                {
+                    "message": "Finished odm_dem stage",
+                    "type": "info"
+                }
+            ]
+        },
+        {
+            "name": "odm_orthophoto",
+            "startTime": "2025-04-13T07:45:53.349617",
+            "messages": [
+                {
+                    "message": "Running odm_orthophoto stage",
+                    "type": "info"
+                },
+                {
+                    "message": "Creating GeoTIFF",
+                    "type": "info"
+                },
+                {
+                    "message": "running \"/code/SuperBuild/install/bin/odm_orthophoto\" -inputFiles /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_texturing_25d/odm_textured_model_geo.obj -logFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto_log.txt\" -outputFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto.tif\" -resolution 20.0 -verbose -outputCornerFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto_corners.txt\"   -inpaintThreshold 1.0 -utm_north_offset 5188170.0 -utm_east_offset 576705.0 -a_srs \"+proj=utm +zone=15 +datum=WGS84 +units=m +no_defs +type=crs\" -co TILED=YES -co COMPRESS=DEFLATE -co PREDICTOR=2 -co BIGTIFF=IF_SAFER -co BLOCKXSIZE=512 -co BLOCKYSIZE=512 -co NUM_THREADS=8 --config GDAL_CACHEMAX 1288310784.0 ",
+                    "type": "info"
+                },
+                {
+                    "message": "Cropping /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto.tif",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdalwarp -cutline /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.bounds.gpkg -crop_to_cutline -co TILED=YES -co COMPRESS=DEFLATE -co PREDICTOR=2 -co BIGTIFF=IF_SAFER -co BLOCKXSIZE=512 -co BLOCKYSIZE=512 -co NUM_THREADS=8 -dstalpha /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto.original.tif /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto.tif --config GDAL_CACHEMAX 32.3%",
+                    "type": "info"
+                },
+                {
+                    "message": "Wrote /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto_extent.dxf",
+                    "type": "info"
+                },
+                {
+                    "message": "Wrote /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto.tfw",
+                    "type": "info"
+                },
+                {
+                    "message": "Finished odm_orthophoto stage",
+                    "type": "info"
+                }
+            ]
+        },
+        {
+            "name": "odm_report",
+            "startTime": "2025-04-13T07:45:58.822007",
+            "messages": [
+                {
+                    "message": "Running odm_report stage",
+                    "type": "info"
+                },
+                {
+                    "message": "Exporting shots.geojson",
+                    "type": "info"
+                },
+                {
+                    "message": "Wrote /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_report/shots.geojson",
+                    "type": "info"
+                },
+                {
+                    "message": "Copied /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/camera_mappings.npz --> /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_report/camera_mappings.npz",
+                    "type": "info"
+                },
+                {
+                    "message": "running pdal info --dimensions \"X,Y,Z\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" > \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.info.json\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running pdal translate -i \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" -o \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.tif\" --writer gdal --writers.gdal.resolution=0.09685714285712622 --writers.gdal.data_type=uint8_t --writers.gdal.dimension=UserData --writers.gdal.output_type=max --writers.gdal.radius=0.13697668504125626 ",
+                    "type": "info"
+                },
+                {
+                    "message": "Cropping /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.tif",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdalwarp -cutline /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.bounds.gpkg -crop_to_cutline -co TILED=YES -co COMPRESS=DEFLATE -co PREDICTOR=2 -co BIGTIFF=IF_SAFER -co BLOCKXSIZE=512 -co BLOCKYSIZE=512 -co NUM_THREADS=8  /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.original.tif /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.tif --config GDAL_CACHEMAX 30.6%",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdaldem color-relief \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.tif\" \"/code/opendm/report/overlap_color_map.txt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.png\" -of PNG -alpha",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdal_translate -of png \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/ortho.png\" -b 1 -b 2 -b 3 -b 4 -outsize 1400 0 -co WORLDFILE=YES --config GDAL_CACHEMAX 30.4% ",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdal_translate -outsize 1400 0 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.preview.tif\" --config GDAL_CACHEMAX 30.6%",
+                    "type": "info"
+                },
+                {
+                    "message": "Computing raster stats for /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.preview.tif",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdaldem color-relief \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.preview.tif\" \"/code/opendm/tiles/color_relief.txt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.previewcolor.tif\" -alpha -co ALPHA=YES",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdaldem hillshade \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.preview.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.previewhillshade.tif\" -z 1.0 -s 1.0 -az 315.0 -alt 45.0",
+                    "type": "info"
+                },
+                {
+                    "message": "running /usr/bin/python3 \"/code/opendm/tiles/hsv_merge.py\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.previewcolor.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.previewhillshade.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.previewcolored_hillshade.tif\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdal_translate -outsize 1400 0 -of png \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.previewcolored_hillshade.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/dsm.png\" --config GDAL_CACHEMAX 30.6%",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdal_translate -outsize 1400 0 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.preview.tif\" --config GDAL_CACHEMAX 30.65%",
+                    "type": "info"
+                },
+                {
+                    "message": "Computing raster stats for /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.preview.tif",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdaldem color-relief \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.preview.tif\" \"/code/opendm/tiles/color_relief.txt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.previewcolor.tif\" -alpha -co ALPHA=YES",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdaldem hillshade \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.preview.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.previewhillshade.tif\" -z 1.0 -s 1.0 -az 315.0 -alt 45.0",
+                    "type": "info"
+                },
+                {
+                    "message": "running /usr/bin/python3 \"/code/opendm/tiles/hsv_merge.py\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.previewcolor.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.previewhillshade.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.previewcolored_hillshade.tif\"",
+                    "type": "info"
+                },
+                {
+                    "message": "running gdal_translate -outsize 1400 0 -of png \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.previewcolored_hillshade.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/dtm.png\" --config GDAL_CACHEMAX 30.6%",
+                    "type": "info"
+                },
+                {
+                    "message": "Exporting report to /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_report/report.pdf",
+                    "type": "info"
+                },
+                {
+                    "message": "Finished odm_report stage",
+                    "type": "info"
+                }
+            ]
+        },
+        {
+            "name": "odm_postprocess",
+            "startTime": "2025-04-13T07:46:20.795499",
+            "messages": [
+                {
+                    "message": "Running odm_postprocess stage",
+                    "type": "info"
+                },
+                {
+                    "message": "Post Processing",
+                    "type": "info"
+                },
+                {
+                    "message": "Adding TIFFTAGs to /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto.tif",
+                    "type": "info"
+                },
+                {
+                    "message": "Adding TIFFTAGs to /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.tif",
+                    "type": "info"
+                },
+                {
+                    "message": "Adding TIFFTAGs to /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.tif",
+                    "type": "info"
+                },
+                {
+                    "message": "Finished odm_postprocess stage",
+                    "type": "info"
+                },
+                {
+                    "message": "No more stages to run",
+                    "type": "info"
+                }
+            ],
+            "endTime": "2025-04-13T07:46:20.810607",
+            "totalTime": 0.02
+        }
+    ],
+    "processes": [
+        {
+            "command": "\"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" detect_features \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+            "exitCode": 0,
+            "output": [
+                "2025-04-13 07:35:32,958 DEBUG: Found 8540 points in 20.690760612487793s",
+                "2025-04-13 07:35:33,850 INFO: Extracting ROOT_DSPSIFT features for image DJI_0018.JPG",
+                "2025-04-13 07:35:34,802 DEBUG: Found 7997 points in 20.674098014831543s",
+                "2025-04-13 07:35:35,061 DEBUG: Found 7257 points in 20.17660903930664s",
+                "2025-04-13 07:35:35,960 DEBUG: Found 8000 points in 21.212007522583008s",
+                "2025-04-13 07:35:36,788 DEBUG: Found 8979 points in 23.64568591117859s",
+                "2025-04-13 07:35:37,954 DEBUG: Found 8245 points in 21.937699556350708s",
+                "2025-04-13 07:35:39,884 DEBUG: Found 9270 points in 22.649707794189453s",
+                "2025-04-13 07:35:45,536 DEBUG: Found 9111 points in 13.089516162872314s",
+                "2025-04-13 07:35:45,614 DEBUG: Found 8843 points in 11.743661642074585s"
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" match_features \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+            "exitCode": 0,
+            "output": [
+                "2025-04-13 07:35:57,817 DEBUG: Matching DJI_0023.JPG and DJI_0034.JPG.  Matcher: FLANN (symmetric) T-desc: 0.266 T-robust: 0.001 T-total: 0.267 Matches: 275 Robust: 264 Success: True",
+                "2025-04-13 07:35:57,958 DEBUG: Matching DJI_0028.JPG and DJI_0021.JPG.  Matcher: FLANN (symmetric) T-desc: 0.260 T-robust: 0.001 T-total: 0.261 Matches: 37 Robust: 31 Success: True",
+                "2025-04-13 07:35:57,993 DEBUG: Matching DJI_0025.JPG and DJI_0034.JPG.  Matcher: FLANN (symmetric) T-desc: 0.284 T-robust: 0.004 T-total: 0.289 Matches: 1553 Robust: 1538 Success: True",
+                "2025-04-13 07:35:58,123 DEBUG: Matching DJI_0026.JPG and DJI_0024.JPG.  Matcher: FLANN (symmetric) T-desc: 0.304 T-robust: 0.001 T-total: 0.306 Matches: 186 Robust: 169 Success: True",
+                "2025-04-13 07:35:58,226 DEBUG: Matching DJI_0029.JPG and DJI_0019.JPG.  Matcher: FLANN (symmetric) T-desc: 0.265 T-robust: 0.001 T-total: 0.266 Matches: 292 Robust: 282 Success: True",
+                "2025-04-13 07:35:58,250 DEBUG: Matching DJI_0028.JPG and DJI_0027.JPG.  Matcher: FLANN (symmetric) T-desc: 0.254 T-robust: 0.002 T-total: 0.257 Matches: 1025 Robust: 1005 Success: True",
+                "2025-04-13 07:35:58,360 DEBUG: Matching DJI_0032.JPG and DJI_0028.JPG.  Matcher: FLANN (symmetric) T-desc: 0.234 T-robust: 0.001 T-total: 0.236 Matches: 264 Robust: 252 Success: True",
+                "2025-04-13 07:35:58,443 DEBUG: Matching DJI_0027.JPG and DJI_0035.JPG.  Matcher: FLANN (symmetric) T-desc: 0.217 Matches: FAILED",
+                "2025-04-13 07:35:58,482 DEBUG: Matching DJI_0028.JPG and DJI_0022.JPG.  Matcher: FLANN (symmetric) T-desc: 0.231 Matches: FAILED",
+                "2025-04-13 07:35:58,484 INFO: Matched 106 pairs (brown-brown: 106) in 9.937574679999997 seconds (0.09375071052830182 seconds/pair)."
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" create_tracks \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+            "exitCode": 0,
+            "output": [
+                "2025-04-13 07:36:00,284 INFO: reading features",
+                "2025-04-13 07:36:00,723 DEBUG: Merging features onto tracks",
+                "2025-04-13 07:36:01,007 DEBUG: Good tracks: 11422"
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" reconstruct \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+            "exitCode": 0,
+            "output": [
+                "2025-04-13 07:36:14,547 INFO: Removed outliers: 219",
+                "2025-04-13 07:36:14,553 INFO: -------------------------------------------------------",
+                "2025-04-13 07:36:14,567 INFO: DJI_0018.JPG resection inliers: 540 / 551",
+                "2025-04-13 07:36:14,575 INFO: Adding DJI_0018.JPG to the reconstruction",
+                "2025-04-13 07:36:14,651 INFO: -------------------------------------------------------",
+                "2025-04-13 07:36:14,652 INFO: Shots and/or GCPs are well-conditioned. Using naive 3D-3D alignment.",
+                "2025-04-13 07:36:15,648 DEBUG: Ceres Solver Report: Iterations: 7, Initial cost: 5.503935e+02, Final cost: 4.983202e+02, Termination: CONVERGENCE",
+                "2025-04-13 07:36:15,856 INFO: Removed outliers: 57",
+                "2025-04-13 07:36:15,988 INFO: Reconstruction 0: 18 images, 11239 points",
+                "2025-04-13 07:36:15,989 INFO: 1 partial reconstructions in total."
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" compute_statistics --diagram_max_points 100000 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+            "exitCode": 0,
+            "output": [
+                "2025-04-13 07:36:22,505 DEBUG: locator: <matplotlib.colorbar._ColorbarAutoLocator object at 0x7f0e38439b80>",
+                "2025-04-13 07:36:22,506 DEBUG: Using auto colorbar locator <matplotlib.colorbar._ColorbarAutoLocator object at 0x7f0e38439b80> on colorbar",
+                "2025-04-13 07:36:22,506 DEBUG: Setting pcolormesh",
+                "2025-04-13 07:36:23,731 DEBUG: locator: <matplotlib.colorbar._ColorbarAutoLocator object at 0x7f0e3db32490>",
+                "2025-04-13 07:36:23,731 DEBUG: Using auto colorbar locator <matplotlib.colorbar._ColorbarAutoLocator object at 0x7f0e3db32490> on colorbar",
+                "2025-04-13 07:36:23,731 DEBUG: Setting pcolormesh"
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" export_geocoords --reconstruction --proj \"+proj=utm +zone=15 +datum=WGS84 +units=m +no_defs +type=crs\" --offset-x 576705.0 --offset-y 5188170.0 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+            "exitCode": 0
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" export_visualsfm --points \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+            "exitCode": 0
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/opensfm/bin/opensfm\" export_openmvs \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm\"",
+            "exitCode": 0
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/OpenMVS/DensifyPointCloud\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/openmvs/scene.mvs\" --resolution-level 2 --dense-config-file \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/openmvs/Densify.ini\" --max-resolution 2000 --min-resolution 640 --max-threads 8 --number-views-fuse 2 --sub-resolution-levels 2 --archive-type 3 -w \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/openmvs/depthmaps\" -v 0 --cuda-device -2",
+            "exitCode": 0,
+            "output": [
+                "Fused depth-maps 9 (50.00%, 2s, ETA 2s)...",
+                "Fused depth-maps 11 (61.11%, 2s, ETA 1s)...",
+                "Fused depth-maps 13 (72.22%, 2s, ETA 1s)...",
+                "Fused depth-maps 16 (88.89%, 2s, ETA 366ms)...",
+                "Fused depth-maps 18 (100%, 2s959ms)",
+                "07:41:08 [App     ] Densifying point-cloud completed: 1477461 points (4m18s428ms)",
+                "07:41:10 [App     ] MEMORYINFO: {",
+                "07:41:10 [App     ] \tVmPeak:\t 2169652 kB",
+                "07:41:10 [App     ] \tVmSize:\t 2169652 kB",
+                "07:41:10 [App     ] } ENDINFO"
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/OpenMVS/DensifyPointCloud\" --filter-point-cloud -20 -i \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/openmvs/scene_dense.mvs\" -v 0 --cuda-device -2",
+            "exitCode": 0,
+            "output": [
+                "Point visibility checks 1463248 (99.04%, 19s, ETA 188ms)...",
+                "Point visibility checks 1466917 (99.29%, 19s, ETA 140ms)...",
+                "Point visibility checks 1470797 (99.55%, 19s, ETA 88ms)...",
+                "Point visibility checks 1474163 (99.78%, 19s, ETA 44ms)...",
+                "Point visibility checks 1477075 (99.97%, 19s, ETA 5ms)...",
+                "Point visibility checks 1477461 (100%, 19s825ms)",
+                "07:41:34 [App     ] MEMORYINFO: {",
+                "07:41:34 [App     ] \tVmPeak:\t  899836 kB",
+                "07:41:34 [App     ] \tVmSize:\t  781224 kB",
+                "07:41:34 [App     ] } ENDINFO"
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/FPCFilter\" --input \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/openmvs/scene_dense_dense_filtered.ply\" --output \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_filterpoints/point_cloud.ply\" --concurrency 8 --meank 16 --std 5 --stats \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_filterpoints/point_cloud_stats.json\"",
+            "exitCode": 0,
+            "output": [
+                "-> Spacing estimation completed (0.05 meters)",
+                "",
+                "?> Done in 3.644s",
+                "",
+                "-> Writing output",
+                "",
+                "?> Done in 0.4731s",
+                "",
+                "?> Pipeline done in 4.117s",
+                ""
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/PoissonRecon\" --in \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_filterpoints/point_cloud.ply\" --out \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_mesh.dirty.ply\" --depth 11 --pointWeight 4.0 --samplesPerNode 1.0 --threads 7 --bType 2 --linearFit ",
+            "exitCode": 0
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/OpenMVS/ReconstructMesh\" -i \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_mesh.dirty.ply\" -o \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_mesh.ply\" --archive-type 3 --remove-spikes 0 --remove-spurious 20 --smooth 0 --target-face-num 400000 -v 0",
+            "exitCode": 0,
+            "output": [
+                "Decimated faces 3854948 (98.69%, 38s, ETA 517ms)...",
+                "Decimated faces 3866150 (98.97%, 38s, ETA 404ms)...",
+                "Decimated faces 3877066 (99.25%, 39s, ETA 294ms)...",
+                "Decimated faces 3877724 (99.27%, 39s, ETA 290ms)...",
+                "Decimated faces 3893212 (99.67%, 39s, ETA 132ms)...",
+                "Decimated faces 3906270 (100%, 39s689ms)",
+                "07:43:38 [App     ] MEMORYINFO: {",
+                "07:43:38 [App     ] \tVmPeak:\t 1852860 kB",
+                "07:43:38 [App     ] \tVmSize:\t  637344 kB",
+                "07:43:38 [App     ] } ENDINFO"
+            ]
+        },
+        {
+            "command": "renderdem \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_filterpoints/point_cloud.ply\" --outdir \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp\" --output-type max --radiuses 0.07853981633974483,0.11107207345395916,0.15707963267948968 --resolution 0.05 --max-tiles 0 --decimation 1 --classification -1 --tile-size 4096 --force ",
+            "exitCode": 0,
+            "output": [
+                "Reading 1467469 points",
+                "Point cloud bounds are [minx: -64.3634414673, maxx: 71.2422027588, miny: -61.4412765503, maxy: 70.4850692749]",
+                "DEM resolution is (2713, 2639), max tile size is 4096, will split DEM generation into 1 tiles",
+                "r0.0785398_x0_y0.tif",
+                "r0.111072_x0_y0.tif",
+                "r0.15708_x0_y0.tif"
+            ]
+        },
+        {
+            "command": "gdalbuildvrt -input_file_list \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles_list.txt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.vrt\" ",
+            "exitCode": 0,
+            "output": [
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdal_translate -co NUM_THREADS=8 -co BIGTIFF=IF_SAFER -co COMPRESS=DEFLATE --config GDAL_CACHEMAX 26.65% -outsize 10% 0 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.small.tif\"",
+            "exitCode": 0,
+            "output": [
+                "Input file size is 2713, 2639",
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdalbuildvrt -resolution highest -r bilinear \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/merged.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.small_filled.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.vrt\"",
+            "exitCode": 0,
+            "output": [
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdal_translate -co NUM_THREADS=8 -co TILED=YES -co BIGTIFF=IF_SAFER -co COMPRESS=DEFLATE --config GDAL_CACHEMAX 26.65% \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/merged.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.tif\"",
+            "exitCode": 0,
+            "output": [
+                "Input file size is 2713, 2639",
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "fastrasterfilter \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.tif\" --output \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/mesh_dsm.tif\" --window-size 512 --radius 4 --co TILED=YES --co BIGTIFF=IF_SAFER --co COMPRESS=DEFLATE ",
+            "exitCode": 0,
+            "output": [
+                "Input: /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/tiles.tif",
+                "Size: 2713x2639",
+                "Blocks: 25",
+                "Smoothing...25... done",
+                "Wrote /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/mesh_dsm.tif"
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/dem2mesh\" -inputFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/mesh_dsm.tif\" -outputFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.dirty.ply\" -maxTileLength 2000 -maxVertexCount 200000 -maxConcurrency 8 -edgeSwapThreshold 0.15 -verbose ",
+            "exitCode": 137,
+            "output": [
+                "Killed"
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/dem2mesh\" -inputFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/mesh_dsm.tif\" -outputFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.dirty.ply\" -maxTileLength 2000 -maxVertexCount 200000 -maxConcurrency 4 -edgeSwapThreshold 0.15 -verbose ",
+            "exitCode": 137,
+            "output": [
+                "Killed"
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/dem2mesh\" -inputFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/tmp/mesh_dsm.tif\" -outputFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.dirty.ply\" -maxTileLength 2000 -maxVertexCount 200000 -maxConcurrency 2 -edgeSwapThreshold 0.15 -verbose ",
+            "exitCode": 0,
+            "output": [
+                "Triangle count: 150000",
+                "Merge step...",
+                "Reading /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.dirty.ply.0-0.bin",
+                "Reading /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.dirty.ply.0-1.bin",
+                "Reading /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.dirty.ply.1-0.bin",
+                "Reading /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.dirty.ply.1-1.bin",
+                "Simplifying final mesh...",
+                "Triangle count: 399999",
+                "Performing edge collapses...",
+                "Writing to file...  done!"
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/OpenMVS/ReconstructMesh\" -i \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.dirty.ply\" -o \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.ply\" --archive-type 3 --remove-spikes 0 --remove-spurious 0 --smooth 0 --target-face-num 400000 -v 0",
+            "exitCode": 0,
+            "output": [
+                "07:44:19 [App     ] CPU: 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz (8 cores)",
+                "07:44:19 [App     ] RAM: 3.72GB Physical Memory 1.00GB Virtual Memory",
+                "07:44:19 [App     ] OS: Linux 5.15.167.4-microsoft-standard-WSL2 (x86_64)",
+                "07:44:19 [App     ] Disk:",
+                "07:44:19 [App     ] SSE & AVX compatible CPU & OS detected",
+                "07:44:19 [App     ] Command line: ReconstructMesh -i /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.dirty.ply -o /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.ply --archive-type 3 --remove-spikes 0 --remove-spurious 0 --smooth 0 --target-face-num 400000 -v 0",
+                "07:44:22 [App     ] MEMORYINFO: {",
+                "07:44:22 [App     ] \tVmPeak:\t  177772 kB",
+                "07:44:22 [App     ] \tVmSize:\t   71112 kB",
+                "07:44:22 [App     ] } ENDINFO"
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/texrecon\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/reconstruction.nvm\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_mesh.ply\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_texturing/odm_textured_model_geo\" -d gmi -o gauss_clamping -t none --no_intermediate_results     --max_texture_size=8192 ",
+            "exitCode": 0,
+            "output": [
+                "",
+                "Blending texture patches 100%... done. (Took 12.222s)",
+                "Generating texture atlases:",
+                "Sorting texture patches... done.",
+                "",
+                "Working on atlas 12 100%... done.",
+                "Finalizing texture atlases... done. (Took: 0s)",
+                "Building objmodel:",
+                "Saving model... done.",
+                "Whole texturing procedure took: 39.431s"
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/texrecon\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/undistorted/reconstruction.nvm\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_meshing/odm_25dmesh.ply\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_texturing_25d/odm_textured_model_geo\" -d gmi -o gauss_clamping -t none --no_intermediate_results   --nadir_mode  --max_texture_size=8192 ",
+            "exitCode": 0,
+            "output": [
+                "",
+                "Blending texture patches 100%... done. (Took 4.824s)",
+                "Generating texture atlases:",
+                "Sorting texture patches... done.",
+                "",
+                "Working on atlas 2 100%... done.",
+                "Finalizing texture atlases... done. (Took: 0s)",
+                "Building objmodel:",
+                "Saving model... done.",
+                "Whole texturing procedure took: 28.064s"
+            ]
+        },
+        {
+            "command": "pdal translate -i \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_filterpoints/point_cloud.ply\" -o \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" ferry transformation --filters.ferry.dimensions=\"views => UserData\" --filters.transformation.matrix=\"1 0 0 576705.0 0 1 0 5188170.0 0 0 1 0 0 0 0 1\" --writers.las.offset_x=576705.0 --writers.las.offset_y=5188170.0 --writers.las.scale_x=0.001 --writers.las.scale_y=0.001 --writers.las.scale_z=0.001 --writers.las.offset_z=0 --writers.las.a_srs=\"+proj=utm +zone=15 +datum=WGS84 +units=m +no_defs +type=crs\"",
+            "exitCode": 0
+        },
+        {
+            "command": "pdal translate -i \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" -o \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.decimated.las\" decimation --filters.decimation.step=40 ",
+            "exitCode": 0
+        },
+        {
+            "command": "pdal info --boundary --filters.hexbin.edge_size=1 --filters.hexbin.threshold=0 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.decimated.las\" > \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.boundary.json\"",
+            "exitCode": 0
+        },
+        {
+            "command": "pdal info --summary \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" > \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.summary.json\"",
+            "exitCode": 0
+        },
+        {
+            "command": "ogr2ogr -overwrite -f GPKG -a_srs \"+proj=utm +zone=15 +datum=WGS84 +units=m +no_defs\" /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.bounds.gpkg /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.bounds.geojson",
+            "exitCode": 0
+        },
+        {
+            "command": "pdal translate -i /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz -o /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz smrf --filters.smrf.scalar=1.25 --filters.smrf.slope=0.15 --filters.smrf.threshold=0.5 --filters.smrf.window=18.0",
+            "exitCode": 0
+        },
+        {
+            "command": "pcclassify \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.classified.laz\" \"/code/storage/models/openpointclass/v1_0_0/model.bin\" -u -s 2,64",
+            "exitCode": 0,
+            "output": [
+                "Building scale 1 (106866 points) ...",
+                "Building scale 2 (43884 points) ...",
+                "Building scale 3 (16774 points) ...",
+                "Building scale 4 (5427 points) ...",
+                "Building scale 5 (1757 points) ...",
+                "Building scale 6 (471 points) ...",
+                "Features: 126",
+                "Classifying...",
+                "Local smoothing...",
+                "Wrote /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.classified.laz"
+            ]
+        },
+        {
+            "command": "renderdem \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" --outdir \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem\" --output-type max --radiuses 0.05,0.07071067811865477,0.10000000000000002 --resolution 0.05 --max-tiles 0 --decimation 1 --classification -1 --tile-size 4096 --force ",
+            "exitCode": 0,
+            "output": [
+                "Reading points from /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz",
+                "Number of points: 1467469",
+                "Classification dimension: Classification",
+                "Point cloud bounds are [minx: 576640.64, maxx: 576776.24, miny: 5188108.56, maxy: 5188240.49]",
+                "DEM resolution is (2712, 2639), max tile size is 4096, will split DEM generation into 1 tiles",
+                "r0.05_x0_y0.tif",
+                "r0.0707107_x0_y0.tif",
+                "r0.1_x0_y0.tif"
+            ]
+        },
+        {
+            "command": "gdalbuildvrt -input_file_list \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles_list.txt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.vrt\" ",
+            "exitCode": 0,
+            "output": [
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdal_translate -co NUM_THREADS=8 -co BIGTIFF=IF_SAFER -co COMPRESS=DEFLATE --config GDAL_CACHEMAX 30.5% -outsize 10% 0 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.small.tif\"",
+            "exitCode": 0,
+            "output": [
+                "Input file size is 2712, 2639",
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdalbuildvrt -resolution highest -r bilinear \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/merged.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.small_filled.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.vrt\"",
+            "exitCode": 0,
+            "output": [
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdal_translate -co NUM_THREADS=8 -co TILED=YES -co BIGTIFF=IF_SAFER -co COMPRESS=DEFLATE --config GDAL_CACHEMAX 30.5% \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/merged.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.tif\"",
+            "exitCode": 0,
+            "output": [
+                "Input file size is 2712, 2639",
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "fastrasterfilter \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.tif\" --output \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.tif\" --window-size 512 --radius 4 --co TILED=YES --co BIGTIFF=IF_SAFER --co COMPRESS=DEFLATE ",
+            "exitCode": 0,
+            "output": [
+                "Input: /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.tif",
+                "Size: 2712x2639",
+                "Blocks: 25",
+                "Smoothing...25... done",
+                "Wrote /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.tif"
+            ]
+        },
+        {
+            "command": "gdalwarp -cutline /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.bounds.gpkg -crop_to_cutline -co TILED=YES -co COMPRESS=DEFLATE -co BLOCKXSIZE=512 -co BLOCKYSIZE=512 -co BIGTIFF=IF_SAFER -co NUM_THREADS=8  /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.original.tif /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.tif --config GDAL_CACHEMAX 32.25%",
+            "exitCode": 0,
+            "output": [
+                "Creating output file that is 2512P x 2527L.",
+                "Processing /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.original.tif [1/1] : 0Using internal nodata values (e.g. -9999) for image /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.original.tif.",
+                "Copying nodata values from source /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.original.tif to destination /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.tif.",
+                "...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "renderdem \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" --outdir \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem\" --output-type idw --radiuses 0.05,0.07071067811865477,0.10000000000000002 --resolution 0.05 --max-tiles 0 --decimation 1 --classification 2 --tile-size 4096 --force ",
+            "exitCode": 0,
+            "output": [
+                "Reading points from /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz",
+                "Number of points: 1467469",
+                "Classification dimension: Classification",
+                "Point cloud bounds are [minx: 576640.64, maxx: 576776.24, miny: 5188108.56, maxy: 5188240.49]",
+                "DEM resolution is (2712, 2639), max tile size is 4096, will split DEM generation into 1 tiles",
+                "r0.05_x0_y0.tif",
+                "r0.0707107_x0_y0.tif",
+                "r0.1_x0_y0.tif"
+            ]
+        },
+        {
+            "command": "gdalbuildvrt -input_file_list \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles_list.txt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.vrt\" ",
+            "exitCode": 0,
+            "output": [
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdal_translate -co NUM_THREADS=8 -co BIGTIFF=IF_SAFER -co COMPRESS=DEFLATE --config GDAL_CACHEMAX 32.1% -outsize 10% 0 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.small.tif\"",
+            "exitCode": 0,
+            "output": [
+                "Input file size is 2712, 2639",
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdalbuildvrt -resolution highest -r bilinear \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/merged.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.small_filled.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.vrt\"",
+            "exitCode": 0,
+            "output": [
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdal_translate -co NUM_THREADS=8 -co TILED=YES -co BIGTIFF=IF_SAFER -co COMPRESS=DEFLATE --config GDAL_CACHEMAX 32.1% \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/merged.vrt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.tif\"",
+            "exitCode": 0,
+            "output": [
+                "Input file size is 2712, 2639",
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "fastrasterfilter \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.tif\" --output \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.tif\" --window-size 512 --radius 4 --co TILED=YES --co BIGTIFF=IF_SAFER --co COMPRESS=DEFLATE ",
+            "exitCode": 0,
+            "output": [
+                "Input: /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/tiles.tif",
+                "Size: 2712x2639",
+                "Blocks: 25",
+                "Smoothing...25... done",
+                "Wrote /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.tif"
+            ]
+        },
+        {
+            "command": "gdalwarp -cutline /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.bounds.gpkg -crop_to_cutline -co TILED=YES -co COMPRESS=DEFLATE -co BLOCKXSIZE=512 -co BLOCKYSIZE=512 -co BIGTIFF=IF_SAFER -co NUM_THREADS=8  /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.original.tif /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.tif --config GDAL_CACHEMAX 32.2%",
+            "exitCode": 0,
+            "output": [
+                "Creating output file that is 2512P x 2527L.",
+                "Processing /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.original.tif [1/1] : 0Using internal nodata values (e.g. -9999) for image /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.original.tif.",
+                "Copying nodata values from source /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.original.tif to destination /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.tif.",
+                "...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "\"/code/SuperBuild/install/bin/odm_orthophoto\" -inputFiles /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_texturing_25d/odm_textured_model_geo.obj -logFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto_log.txt\" -outputFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto.tif\" -resolution 20.0 -verbose -outputCornerFile \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto_corners.txt\"   -inpaintThreshold 1.0 -utm_north_offset 5188170.0 -utm_east_offset 576705.0 -a_srs \"+proj=utm +zone=15 +datum=WGS84 +units=m +no_defs +type=crs\" -co TILED=YES -co COMPRESS=DEFLATE -co PREDICTOR=2 -co BIGTIFF=IF_SAFER -co BLOCKXSIZE=512 -co BLOCKYSIZE=512 -co NUM_THREADS=8 --config GDAL_CACHEMAX 1288310784.0 ",
+            "exitCode": 0,
+            "output": [
+                "Set GDAL_CACHEMAX to 1288310784",
+                "Set TILED=YES",
+                "Set COMPRESS=DEFLATE",
+                "Set PREDICTOR=2",
+                "Set BIGTIFF=IF_SAFER",
+                "Set BLOCKXSIZE=512",
+                "Set BLOCKYSIZE=512",
+                "Set NUM_THREADS=8",
+                "Writing corner coordinates to /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto_corners.txt",
+                "Orthophoto generation done."
+            ]
+        },
+        {
+            "command": "gdalwarp -cutline /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.bounds.gpkg -crop_to_cutline -co TILED=YES -co COMPRESS=DEFLATE -co PREDICTOR=2 -co BIGTIFF=IF_SAFER -co BLOCKXSIZE=512 -co BLOCKYSIZE=512 -co NUM_THREADS=8 -dstalpha /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto.original.tif /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto.tif --config GDAL_CACHEMAX 32.3%",
+            "exitCode": 0,
+            "output": [
+                "Using band 4 of source image as alpha.",
+                "Creating output file that is 2513P x 2527L.",
+                "Processing /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto.original.tif [1/1] : 0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "pdal info --dimensions \"X,Y,Z\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" > \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.info.json\"",
+            "exitCode": 0
+        },
+        {
+            "command": "pdal translate -i \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.laz\" -o \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.tif\" --writer gdal --writers.gdal.resolution=0.09685714285712622 --writers.gdal.data_type=uint8_t --writers.gdal.dimension=UserData --writers.gdal.output_type=max --writers.gdal.radius=0.13697668504125626 ",
+            "exitCode": 0
+        },
+        {
+            "command": "gdalwarp -cutline /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_georeferencing/odm_georeferenced_model.bounds.gpkg -crop_to_cutline -co TILED=YES -co COMPRESS=DEFLATE -co PREDICTOR=2 -co BIGTIFF=IF_SAFER -co BLOCKXSIZE=512 -co BLOCKYSIZE=512 -co NUM_THREADS=8  /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.original.tif /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.tif --config GDAL_CACHEMAX 30.6%",
+            "exitCode": 0,
+            "output": [
+                "Creating output file that is 1296P x 1305L.",
+                "Processing /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.original.tif [1/1] : 0Using internal nodata values (e.g. 255) for image /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.original.tif.",
+                "Copying nodata values from source /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.original.tif to destination /var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.tif.",
+                "...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdaldem color-relief \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.tif\" \"/code/opendm/report/overlap_color_map.txt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/overlap.png\" -of PNG -alpha",
+            "exitCode": 0,
+            "output": [
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdal_translate -of png \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_orthophoto/odm_orthophoto.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/ortho.png\" -b 1 -b 2 -b 3 -b 4 -outsize 1400 0 -co WORLDFILE=YES --config GDAL_CACHEMAX 30.4% ",
+            "exitCode": 0,
+            "output": [
+                "Input file size is 2513, 2527",
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdal_translate -outsize 1400 0 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.preview.tif\" --config GDAL_CACHEMAX 30.6%",
+            "exitCode": 0,
+            "output": [
+                "Input file size is 2512, 2527",
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdaldem color-relief \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.preview.tif\" \"/code/opendm/tiles/color_relief.txt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.previewcolor.tif\" -alpha -co ALPHA=YES",
+            "exitCode": 0,
+            "output": [
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdaldem hillshade \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.preview.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.previewhillshade.tif\" -z 1.0 -s 1.0 -az 315.0 -alt 45.0",
+            "exitCode": 0,
+            "output": [
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "/usr/bin/python3 \"/code/opendm/tiles/hsv_merge.py\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.previewcolor.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.previewhillshade.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.previewcolored_hillshade.tif\"",
+            "exitCode": 0,
+            "output": [
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdal_translate -outsize 1400 0 -of png \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dsm.previewcolored_hillshade.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/dsm.png\" --config GDAL_CACHEMAX 30.6%",
+            "exitCode": 0,
+            "output": [
+                "Input file size is 1400, 1408",
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdal_translate -outsize 1400 0 \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.preview.tif\" --config GDAL_CACHEMAX 30.65%",
+            "exitCode": 0,
+            "output": [
+                "Input file size is 2512, 2527",
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdaldem color-relief \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.preview.tif\" \"/code/opendm/tiles/color_relief.txt\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.previewcolor.tif\" -alpha -co ALPHA=YES",
+            "exitCode": 0,
+            "output": [
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdaldem hillshade \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.preview.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.previewhillshade.tif\" -z 1.0 -s 1.0 -az 315.0 -alt 45.0",
+            "exitCode": 0,
+            "output": [
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "/usr/bin/python3 \"/code/opendm/tiles/hsv_merge.py\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.previewcolor.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.previewhillshade.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.previewcolored_hillshade.tif\"",
+            "exitCode": 0,
+            "output": [
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        },
+        {
+            "command": "gdal_translate -outsize 1400 0 -of png \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/odm_dem/dtm.previewcolored_hillshade.tif\" \"/var/www/data/161631a7-63ca-4839-a36a-5538a5f60b35/opensfm/stats/dtm.png\" --config GDAL_CACHEMAX 30.6%",
+            "exitCode": 0,
+            "output": [
+                "Input file size is 1400, 1408",
+                "0...10...20...30...40...50...60...70...80...90...100 - done."
+            ]
+        }
+    ],
+    "success": true,
+    "endTime": "2025-04-13T07:46:20.810607",
+    "totalTime": 685.14
+}
