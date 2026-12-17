@@ -6,10 +6,10 @@ Create a polished 2.5D reforestation simulation video using:
  - path.csv (x_pixel,y_pixel or x,y or bounding boxes)
  - tree_positions.csv (optional)
 
-Place this file in your project's scripts/ folder and run:
- python sim_video.py
+ Run from the project root:
+ python scripts/sim_video.py
 
-Outputs (scripts/outputs/sim_video.mp4, sim_trajectory.csv, sim_snapshot.png)
+Outputs (outputs/sim_results/sim_video.mp4, sim_trajectory.csv, sim_snapshot.png)
 """
 import os, math, time, sys
 import numpy as np

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reforestation planting plan</title>
+<meta name="claude:search" content="Interactive results page for a drone-based reforestation pipeline. An aerial orthophoto map with switchable layers for canopy height, detected trees, excluded ground, the planting zone and a seed-drop flight path that can be played back. Below it sit the key figures, a breakdown of the surveyed ground and a table of GPS waypoints that can be copied as GeoJSON. Similar to a GIS map viewer or a survey report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d2117;--bg2:#13301f;--line:#24472f;--ink:#eef5ec;--mute:#a9c2ad;--moss:#5fbf73;--seed:#ffd23f;--tree:#e0565b;--road:#8b93a1;--steep:#f0962a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:20ch}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--seed)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px;margin-top:14px}
+.top{padding-bottom:20px}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+@media(max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;background:#06130c;border-radius:10px;overflow:hidden;touch-action:none;cursor:grab;aspect-ratio:1/1}
+.mapbox.drag{cursor:grabbing}
+.stage{position:absolute;inset:0;transform-origin:0 0}
+.stage img,.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .25s}
+.stage img.off,.stage g.off{opacity:0}
+.stage g.off{pointer-events:none}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;font-size:20px;padding:0}
+.tip{position:absolute;pointer-events:none;background:#06130cee;border:1px solid var(--line);padding:6px 10px;border-radius:6px;font-size:13px;white-space:nowrap;display:none;z-index:2}
+button{font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--moss)}
+button:focus-visible{outline:2px solid var(--seed);outline-offset:2px}
+button[aria-pressed=true]{background:var(--moss);border-color:var(--moss);color:#06130c;font-weight:600}
+.side{display:flex;flex-direction:column;gap:14px}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.caption{background:var(--bg2);border-radius:10px;padding:14px 16px}
+.caption h3{margin:0 0 6px;font:600 17px/1.3 Inter,sans-serif}
+.caption p{margin:0;color:var(--mute);font-size:15px}
+.layers{display:grid;gap:2px}
+.layers label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-size:15px}
+.layers input{width:20px;height:20px;accent-color:var(--moss)}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+.play{display:flex;gap:8px;align-items:center}
+.play button{flex:none}
+.play span{color:var(--mute);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px 20px;border-top:1px solid var(--line);padding-top:24px}
+.fig b{display:block;font:700 clamp(30px,3.4vw,42px)/1 Archivo,sans-serif}
+.fig.hot b{color:var(--seed)}
+.fig span{color:var(--mute);font-size:14px}
+.bar{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:18px 0 12px}
+.bar div{height:100%}
+.keys{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute)}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.keys b{color:var(--ink);font-weight:600}
+.alt{background:var(--bg2)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--bg2);font-weight:600}
+tr.on td{background:#ffd23f22}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.row span{color:var(--mute);font-size:14px}
+ul{padding-left:20px;margin:0}
+li{margin-bottom:10px;max-width:68ch}
+pre{overflow-x:auto;background:#06130c;border-radius:8px;padding:14px 16px;font-size:14px;margin:0}
+.note{color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){.stage img,.stage svg{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <h1>203 seed drops planned on 878&nbsp;m² of open ground</h1>
+  <p class="lede">A drone survey of a park-and-forest site is stitched into a map. Then software measures the canopy, finds 852 existing trees and works out where new ones can go. Finally it plans a seed-drop flight. Step through each stage on the map below.</p>
+ </div>
+</header>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap viewer">
+  <div class="mapbox" id="map">
+   <div class="stage" id="stage">
+    <img id="L-ortho" src="layers/ortho.jpg" alt="Aerial orthophoto of the surveyed site">
+    <img id="L-chm" src="layers/chm.png" alt="">
+    <img id="L-trees_buffer" src="layers/trees_buffer.png" alt="">
+    <img id="L-roads" src="layers/roads.png" alt="">
+    <img id="L-steep" src="layers/steep.png" alt="">
+    <img id="L-zone" src="layers/zone.png" alt="">
+    <svg id="svg" preserveAspectRatio="none">
+     <g id="G-boxes"></g>
+     <g id="G-flight"><polyline id="route" fill="none" stroke="#ffd23f" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><g id="drops"></g><g id="wps"></g><circle id="drone" r="22" fill="#ffd23f" stroke="#06130c" stroke-width="2" vector-effect="non-scaling-stroke" style="display:none"/></g>
+    </svg>
+   </div>
+   <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Reset view" style="font-size:14px">Fit</button></div>
+   <div class="tip" id="tip"></div>
+  </div>
+
+  <aside class="side">
+   <div class="steps" id="steps" role="group" aria-label="Pipeline stage"></div>
+   <div class="caption"><h3 id="capT"></h3><p id="capP"></p></div>
+   <div class="layers" id="layers"></div>
+   <div class="play"><button id="play">Play flight</button><span id="playInfo">Drag to pan, scroll or use + to zoom</span></div>
+  </aside>
+ </div>
+</section>
+
+<section class="band" style="padding-top:8px">
+ <div class="wrap">
+  <div class="figs" id="figs"></div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Most of the site is already tree cover</h2>
+  <p class="note">Each square metre of the surveyed ground is counted once, in the first category it falls into, from left to right.</p>
+  <div class="bar" id="bar"></div>
+  <div class="keys" id="keys"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap cols">
+  <div>
+   <h2>Flight waypoints in GPS coordinates</h2>
+   <p>The planner works in image pixels. Each turn point is converted through the map's georeference (UTM zone 15N, 5&nbsp;cm per pixel) to latitude and longitude, ready for a mission planner.</p>
+   <div class="row"><button id="copy">Copy as GeoJSON</button><span id="copied" aria-live="polite"></span></div>
+   <div class="scroll"><table><thead><tr><th>#</th><th>Latitude</th><th>Longitude</th><th>Leg (m)</th></tr></thead><tbody id="wptable"></tbody></table></div>
+  </div>
+  <div>
+   <h2>Read this as a proof of concept</h2>
+   <ul>
+    <li>The data is the public Brighton Beach sample survey: 18 DJI photos of a city park. The chosen zone is a mown lawn, which shows the method works but isn't a site anyone would replant.</li>
+    <li>Roads are found by brightness and smoothness alone. Some pale paths and parked cars are missed or over-counted.</li>
+    <li>Tree detection uses DeepForest's pretrained model with no fine-tuning. The median confidence is <span id="med"></span>, and some boxes land on the shoreline.</li>
+    <li>The planner keeps only the single largest open patch. Another <span id="otherArea"></span> of open ground was too small or fragmented to plan.</li>
+    <li>The image covers <span id="surv"></span>. OpenDroneMap's own report gives 7,047&nbsp;m², which probably counts only the area the reconstruction rated as reliable.</li>
+    <li>Seed drops are 2.5&nbsp;m apart along rows 2&nbsp;m apart. The flight is flat: there's no altitude profile yet.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Rebuild this page</h2>
+  <p>After running the pipeline, regenerate the layers and figures from the project root:</p>
+  <pre><code>python scripts/build_results_page.py</code></pre>
+ </div>
+</section>
+
+<script src="data.js"></script>
+<script>
+{
+const R = window.RESULTS, F = R.figures, [W, H] = R.size;
+const $ = id => document.getElementById(id);
+const fmt = (n, d = 0) => n.toLocaleString('en-GB', {maximumFractionDigits: d, minimumFractionDigits: d});
+const NS = 'http://www.w3.org/2000/svg';
+
+// ---- map geometry
+const map = $('map'), stage = $('stage'), svg = $('svg');
+map.style.aspectRatio = W + '/' + H;
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+$('G-boxes').innerHTML = R.trees.map(([x, y, w, h, s], i) =>
+  `<rect data-i="${i}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" stroke="#ff6b6f" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`).join('');
+$('route').setAttribute('points', R.waypoints.map(p => p[0] + ',' + p[1]).join(' '));
+$('drops').innerHTML = R.drops.map(([x, y], i) => `<circle data-d="${i}" cx="${x}" cy="${y}" r="9" fill="#ffd23f"/>`).join('');
+$('wps').innerHTML = R.waypoints.map(([x, y], i) =>
+  `<circle data-w="${i}" cx="${x}" cy="${y}" r="16" fill="#06130c" stroke="#ffd23f" stroke-width="2" vector-effect="non-scaling-stroke"/>`).join('');
+
+// ---- layers and stages
+const LAYERS = [
+  {id: 'ortho', el: 'L-ortho', label: 'Orthophoto', c: '#7a8f6a'},
+  {id: 'chm', el: 'L-chm', label: 'Canopy height (0–15 m)', c: 'linear-gradient(90deg,#d6f078,#065c3c)'},
+  {id: 'boxes', el: 'G-boxes', label: 'Detected trees', c: '#e0565b'},
+  {id: 'trees_buffer', el: 'L-trees_buffer', label: 'Too close to a tree', c: '#d64045'},
+  {id: 'roads', el: 'L-roads', label: 'Road or pavement', c: '#8b93a1'},
+  {id: 'steep', el: 'L-steep', label: `Slope over ${R.params.max_slope_deg}°`, c: '#f0962a'},
+  {id: 'zone', el: 'L-zone', label: 'Planting zone', c: '#78e66e'},
+  {id: 'flight', el: 'G-flight', label: 'Seed-drop flight', c: '#ffd23f'},
+];
+const STAGES = [
+  {name: 'Survey', on: ['ortho'], t: 'Stitched aerial map',
+   p: `18 drone photos are merged by OpenDroneMap into one georeferenced image at 5 cm per pixel, about ${fmt(F.surveyed_m2)} m².`},
+  {name: 'Canopy', on: ['ortho', 'chm'], t: 'Canopy height model',
+   p: `Surface height minus bare-ground height gives the height of whatever stands on the ground. ${fmt(F.canopy_pct)}% of the site is over 2 m, peaking at ${fmt(F.canopy_max_m, 1)} m.`},
+  {name: 'Trees', on: ['ortho', 'boxes'], t: `${fmt(F.trees)} existing trees`,
+   p: 'DeepForest, a neural network trained on aerial tree crowns, draws a box around each tree it finds. Hover a box to see its confidence.'},
+  {name: 'Exclusions', on: ['ortho', 'trees_buffer', 'roads', 'steep'], t: 'Ground ruled out',
+   p: `Ground is ruled out if it's within ${fmt(R.params.tree_buffer_px * R.res_m, 2)} m of a tree box, looks like pavement or slopes more than ${R.params.max_slope_deg}°.`},
+  {name: 'Zone', on: ['ortho', 'zone'], t: `${fmt(F.zone_m2)} m² planting zone`,
+   p: 'What is left is smoothed, and the largest connected patch becomes the planting zone.'},
+  {name: 'Flight', on: ['ortho', 'zone', 'flight'], t: `${F.drops} seed drops, ${fmt(F.flight_m)} m flight`,
+   p: `A back-and-forth sweep places a drop every 2.5 m. The route is reduced to ${F.waypoints} turn points. Press Play to fly it, or hover a turn point for its GPS position.`},
+];
+const state = {};
+$('layers').innerHTML = LAYERS.map(l =>
+  `<label><input type="checkbox" id="cb-${l.id}"><span class="sw" style="background:${l.c}"></span>${l.label}</label>`).join('');
+function show(id, on) {
+  state[id] = on;
+  $('cb-' + id).checked = on;
+  $(LAYERS.find(l => l.id === id).el).classList.toggle('off', !on);
+}
+LAYERS.forEach(l => $('cb-' + l.id).addEventListener('change', e => { show(l.id, e.target.checked); markStage(-1); }));
+$('steps').innerHTML = STAGES.map((s, i) => `<button data-s="${i}" aria-pressed="false">${s.name}</button>`).join('');
+function markStage(i) {
+  document.querySelectorAll('#steps button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === i)));
+}
+function setStage(i) {
+  const s = STAGES[i];
+  LAYERS.forEach(l => show(l.id, s.on.includes(l.id)));
+  $('capT').textContent = s.t; $('capP').textContent = s.p;
+  markStage(i);
+  try { localStorage.setItem('reforest-stage', i); } catch (e) {}
+}
+$('steps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setStage(+b.dataset.s); });
+let start = 5;
+try { const v = localStorage.getItem('reforest-stage'); if (v !== null && STAGES[+v]) start = +v; } catch (e) {}
+setStage(start);
+
+// ---- pan and zoom
+let z = 1, tx = 0, ty = 0;
+const apply = () => { stage.style.transform = `translate(${tx}px,${ty}px) scale(${z})`; };
+function clamp() {
+  const w = map.clientWidth, h = map.clientHeight;
+  tx = Math.min(0, Math.max(w - w * z, tx)); ty = Math.min(0, Math.max(h - h * z, ty));
+}
+function zoomAt(f, cx, cy) {
+  const nz = Math.min(8, Math.max(1, z * f));
+  tx = cx - (cx - tx) * nz / z; ty = cy - (cy - ty) * nz / z; z = nz; clamp(); apply();
+}
+map.addEventListener('wheel', e => {
+  e.preventDefault(); const r = map.getBoundingClientRect();
+  zoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left, e.clientY - r.top);
+}, {passive: false});
+$('zin').onclick = () => zoomAt(1.5, map.clientWidth / 2, map.clientHeight / 2);
+$('zout').onclick = () => zoomAt(1 / 1.5, map.clientWidth / 2, map.clientHeight / 2);
+$('zfit').onclick = () => { z = 1; tx = ty = 0; apply(); };
+let drag = null;
+map.addEventListener('pointerdown', e => {
+  if (e.target.closest('button')) return;
+  drag = {x: e.clientX - tx, y: e.clientY - ty}; map.classList.add('drag'); map.setPointerCapture(e.pointerId);
+});
+map.addEventListener('pointermove', e => {
+  if (drag) { tx = e.clientX - drag.x; ty = e.clientY - drag.y; clamp(); apply(); }
+});
+const endDrag = () => { drag = null; map.classList.remove('drag'); };
+map.addEventListener('pointerup', endDrag); map.addEventListener('pointercancel', endDrag);
+const ro = new ResizeObserver(() => { clamp(); apply(); }); ro.observe(map);
+
+// ---- tooltips
+const tip = $('tip');
+svg.addEventListener('pointermove', e => {
+  const t = e.target, r = map.getBoundingClientRect();
+  let text = '';
+  if (t.dataset.i !== undefined) {
+    const b = R.trees[+t.dataset.i];
+    text = `Tree · confidence ${b[4].toFixed(2)} · ${fmt(b[2] * R.res_m, 1)} × ${fmt(b[3] * R.res_m, 1)} m`;
+  } else if (t.dataset.w !== undefined) {
+    const w = R.waypoints[+t.dataset.w];
+    text = `Turn point ${+t.dataset.w + 1} · ${w[2].toFixed(6)}, ${w[3].toFixed(6)}`;
+    hiRow(+t.dataset.w);
+  } else if (t.dataset.d !== undefined) {
+    text = `Seed drop ${+t.dataset.d + 1} of ${F.drops}`;
+  }
+  if (!text) { tip.style.display = 'none'; return; }
+  tip.textContent = text; tip.style.display = 'block';
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  tip.style.left = Math.min(x + 14, r.width - tip.offsetWidth - 6) + 'px';
+  tip.style.top = Math.max(6, y - 40) + 'px';
+});
+svg.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+
+// ---- flight playback
+const dropEls = [...document.querySelectorAll('#drops circle')], drone = $('drone');
+const seq = R.drops, cum = [0];
+for (let i = 1; i < seq.length; i++) cum.push(cum[i - 1] + Math.hypot(seq[i][0] - seq[i - 1][0], seq[i][1] - seq[i - 1][1]));
+const total = cum[cum.length - 1], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let anim = null;
+function frame(d) {
+  let i = 0; while (i < cum.length - 1 && cum[i + 1] <= d) i++;
+  const a = seq[i], b = seq[Math.min(i + 1, seq.length - 1)], seg = (cum[i + 1] ?? cum[i]) - cum[i];
+  const t = seg ? (d - cum[i]) / seg : 0;
+  drone.setAttribute('cx', a[0] + (b[0] - a[0]) * t); drone.setAttribute('cy', a[1] + (b[1] - a[1]) * t);
+  dropEls.forEach((c, k) => c.style.opacity = k <= i ? 1 : 0.15);
+  $('playInfo').textContent = `${i + 1} of ${F.drops} seeds dropped · ${fmt(d * R.res_m)} m flown`;
+}
+$('play').onclick = () => {
+  if (anim) { cancelAnimationFrame(anim); anim = null; $('play').textContent = 'Play flight'; return; }
+  if (!state.flight) setStage(5);
+  drone.style.display = '';
+  if (reduce) { frame(total); return; }
+  const dur = 12000, t0 = performance.now();
+  $('play').textContent = 'Stop';
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur); frame(k * total);
+    if (k < 1) anim = requestAnimationFrame(step); else { anim = null; $('play').textContent = 'Play again'; }
+  };
+  anim = requestAnimationFrame(step);
+};
+
+// ---- figures
+const FIGS = [
+  [fmt(F.surveyed_m2) + ' m²', 'ground surveyed by 18 photos'],
+  [fmt(F.trees), 'existing trees detected'],
+  [fmt(F.canopy_pct) + '%', 'under canopy taller than 2 m'],
+  [fmt(F.zone_m2) + ' m²', 'chosen planting zone', 1],
+  [fmt(F.drops), 'seed drops, 2.5 m apart', 1],
+  [fmt(F.flight_m) + ' m', `flight through ${F.waypoints} turn points`],
+];
+$('figs').innerHTML = FIGS.map(([b, s, hot]) => `<div class="fig${hot ? ' hot' : ''}"><b>${b}</b><span>${s}</span></div>`).join('');
+
+// ---- breakdown
+const B = R.breakdown_m2, sum = Object.values(B).reduce((a, b) => a + b, 0);
+const PARTS = [['trees', 'Near existing trees', '#d64045'], ['roads', 'Road or pavement', '#8b93a1'],
+  ['steep', 'Too steep', '#f0962a'], ['other', 'Open but too small or scattered', '#3f7a52'], ['zone', 'Planting zone', '#ffd23f']];
+$('bar').innerHTML = PARTS.map(([k, , c]) => `<div style="width:${B[k] / sum * 100}%;background:${c}" title="${k}"></div>`).join('');
+$('keys').innerHTML = PARTS.map(([k, l, c]) => `<span><i style="background:${c}"></i>${l} <b>${fmt(B[k] / sum * 100, B[k] / sum < .01 ? 1 : 0)}%</b> · ${fmt(B[k])} m²</span>`).join('');
+$('med').textContent = F.tree_score_median.toFixed(2);
+$('otherArea').textContent = fmt(B.other) + ' m²';
+$('surv').textContent = fmt(F.surveyed_m2) + ' m²';
+
+// ---- waypoint table and GeoJSON
+$('wptable').innerHTML = R.waypoints.map((w, i) => {
+  const leg = i ? Math.hypot(w[0] - R.waypoints[i - 1][0], w[1] - R.waypoints[i - 1][1]) * R.res_m : 0;
+  return `<tr data-r="${i}"><td>${i + 1}</td><td>${w[2].toFixed(6)}</td><td>${w[3].toFixed(6)}</td><td>${i ? fmt(leg, 1) : '–'}</td></tr>`;
+}).join('');
+function hiRow(i) {
+  document.querySelectorAll('#wptable tr.on').forEach(r => r.classList.remove('on'));
+  const r = document.querySelector(`#wptable tr[data-r="${i}"]`); if (r) r.classList.add('on');
+}
+$('copy').onclick = async () => {
+  const gj = {type: 'FeatureCollection', features: [
+    {type: 'Feature', properties: {name: 'seed-drop flight', turn_points: F.waypoints, length_m: Math.round(F.flight_m)},
+     geometry: {type: 'LineString', coordinates: R.waypoints.map(w => [w[3], w[2]])}}]};
+  try { await navigator.clipboard.writeText(JSON.stringify(gj, null, 1)); $('copied').textContent = 'Copied ' + F.waypoints + ' points'; }
+  catch (e) { $('copied').textContent = 'Copy was blocked by the browser'; }
+};
+}
+</script>
+</body>
+</html>

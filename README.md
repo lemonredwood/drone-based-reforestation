@@ -13,7 +13,6 @@ This project focuses on using drone imagery and computer vision techniques to pl
 
 -   `data/`: Contains drone imagery, elevation models, and output from OpenDroneMap (ODM) processing.
 -   `datasets/`: Includes sample drone datasets.
--   `lightning_logs/`: Stores training logs from any deep learning experiments.
 -   `outputs/`: Contains generated canopy height models, planting paths, and simulation results.
 -   `scripts/`: Python scripts for generating CHMs, planning paths, simulating drone flights, and detecting trees.
 
@@ -22,6 +21,8 @@ This project focuses on using drone imagery and computer vision techniques to pl
 -   [`generate_chm.py`](https://github.com/lemonredwood/drone-based-reforestation/blob/main/scripts/generate_chm.py): Generates a Canopy Height Model (CHM) from DSM and DTM data.
 -   [`path_planning.py`](https://github.com/lemonredwood/drone-based-reforestation/blob/main/scripts/path_planning.py): Implements path planning algorithms for reforestation, considering factors like tree locations, roads, and slope.
 -   [`simulate.py`](https://github.com/lemonredwood/drone-based-reforestation/blob/main/scripts/simulate.py): Simulates drone flight along a planned path, creating an animation of the reforestation process.
+-   [`sim_video.py`](https://github.com/lemonredwood/drone-based-reforestation/blob/main/scripts/sim_video.py): Renders a 2.5D MP4 of the drone flying the planned path over the orthophoto with a CHM overlay (writes to `outputs/sim_results/`).
+-   [`build_results_page.py`](https://github.com/lemonredwood/drone-based-reforestation/blob/main/scripts/build_results_page.py): Builds the interactive results page in `results_page/`: map layers, headline figures and GPS waypoints.
 -   [`tree_detection.py`](https://github.com/lemonredwood/drone-based-reforestation/blob/main/scripts/tree_detection.py): Uses a DeepForest model to detect tree locations in orthomosaic imagery.
 -   [`view_orthomosaic.py`](https://github.com/lemonredwood/drone-based-reforestation/blob/main/scripts/view_orthomosaic.py): Visualizes the orthomosaic.
 
@@ -41,4 +42,6 @@ This project focuses on using drone imagery and computer vision techniques to pl
     python scripts/tree_detection.py
     python scripts/path_planning.py
     python scripts/simulate.py
+    python scripts/sim_video.py   # optional: MP4 render
+    python scripts/build_results_page.py   # interactive results page
     ```
